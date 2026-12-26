@@ -2,6 +2,8 @@
 
 Store-and-forward webhook relay for Go applications with HMAC-SHA256 verification, in-memory queueing, outbound re-signing, exponential backoff, and dead-letter auditing. This package addresses the issue where webhook senders time out during receiver downtime or slow processing, causing event loss. It acts as an http.Handler to accept webhooks quickly after validation, then uses a background worker to deliver them with retries.
 
+**The queue lives in memory.** It covers receiver downtime while the relay is running; events still queued when the relay process stops or crashes are lost. Use a durable queue if that is not acceptable.
+
 ## Installation
 
 ```bash
